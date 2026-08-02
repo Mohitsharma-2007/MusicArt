@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Linkedin, BarChart3, Aperture } from 'lucide-react';
+import { Globe, Mail, MessageSquare, BarChart3, Aperture } from 'lucide-react';
 
 export const Footer = () => {
   return (
@@ -11,27 +11,27 @@ export const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/80 hover:text-white transition-colors duration-200"
-            aria-label="Facebook"
+            aria-label="Social 1"
           >
-            <Facebook className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
           <a
             href="https://twitter.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/80 hover:text-white transition-colors duration-200"
-            aria-label="Twitter"
+            aria-label="Social 2"
           >
-            <Twitter className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <MessageSquare className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
           <a
             href="https://linkedin.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/80 hover:text-white transition-colors duration-200"
-            aria-label="LinkedIn"
+            aria-label="Social 3"
           >
-            <Linkedin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
           <a
             href="#privacy"
