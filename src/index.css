@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://db.onlinewebfonts.com/c/cbb3cb559d2e4387e139cfb1656e31f5?family=Arsenica+Trial+Light');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'Arsenica Trial Light', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.font-arsenica {
+  font-family: var(--font-serif);
+}
+
+.font-inter {
+  font-family: var(--font-sans);
+}
+
+/* Liquid Glass Effect */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Hero Fade-Up Animation */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: hero-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll Reveal Animations */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.reveal { opacity: 0; }
+.reveal.revealed {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-scale { opacity: 0; }
+.reveal-scale.revealed {
+  animation: reveal-scale 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lyrics Card                                                         */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Real scrollbar hiding. Replaces the `scrollbar-thin` / `scrollbar-none`
+ * classes that were in use: those belong to the `tailwind-scrollbar` plugin,
+ * which is not installed (tailwind.config.js -> plugins: []), so they
+ * compiled to nothing and the default browser scrollbar rendered.
+ * Scrolling itself is untouched — only the chrome is hidden.
+ */
+.scrollbar-hidden {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* legacy Edge */
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;                  /* Chromium / WebKit */
+}
+
+/* Soft top & bottom fade — the affordance that replaces the scrollbar. */
+.lyrics-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+/* Emerald inner glow for the main lyrics card, matching the accent palette. */
+.lyrics-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 62%),
+    radial-gradient(120% 70% at 50% 100%, rgba(52, 211, 153, 0.07) 0%, rgba(52, 211, 153, 0) 62%);
+}
+
+/*
+ * Staggered line entry. The keyframe deliberately declares only `from`:
+ * the implicit `to` resolves to each line's own cascaded opacity/transform,
+ * so the active/inactive dimming still applies once the animation ends.
+ * `backwards` fill holds the start frame through the per-line delay.
+ */
+@keyframes lyric-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.lyric-in {
+  animation: lyric-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Active <-> inactive line motion. */
+.lyric-line {
+  transition-property: opacity, filter, transform, color;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyric-in {
+    animation: none;
+  }
+
+  .lyric-line {
+    transition-duration: 1ms;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Library Marquee                                                     */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The track renders the song list twice, as two sibling groups. Sliding it
+ * by exactly -50% lands copy #2 precisely where copy #1 started, so the
+ * wrap is invisible. Card spacing MUST live on each card's own margin
+ * (never on a flex `gap` on the track): a shared gap adds one extra
+ * half-gap to the total width, which would desync the -50% wrap point.
+ * Duration is set inline from the song count so short and long libraries
+ * travel at a comparable pixels-per-second rate.
+ */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation-name: marquee-x;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Pause on hover / keyboard focus, otherwise the play buttons are
+   impossible to hit on a moving rail. */
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Horizontal edge dissolve — same masking technique as .lyrics-fade,
+   rotated to the x axis so cards melt into the container edges. */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+/* An emerald light that travels the length of the rail. Pure CSS transform
+   on a single element — no per-frame JS and no per-card work. */
+@keyframes marquee-sheen {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(420%); }
+}
+
+.marquee-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(52, 211, 153, 0) 0%,
+    rgba(52, 211, 153, 0.16) 45%,
+    rgba(52, 211, 153, 0.05) 65%,
+    rgba(52, 211, 153, 0) 100%
+  );
+  animation: marquee-sheen 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+/* Depth: the rail is dimmed and pushed back slightly at its flanks, so the
+   centre of the strip reads as the focal plane. */
+.marquee-depth::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(65, 12, 1, 0.55) 0%,
+    rgba(65, 12, 1, 0) 22%,
+    rgba(65, 12, 1, 0) 78%,
+    rgba(65, 12, 1, 0.55) 100%
+  );
+}
+
+.marquee-card {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marquee-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(52, 211, 153, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll: fall back to a plain, user-driven horizontal rail. */
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+
+  /* The second copy only exists to make the loop seamless; with the loop
+     gone it is just duplicated content, so drop it entirely. */
+  .marquee-track > [aria-hidden='true'] {
+    display: none;
+  }
+
+  .marquee-sheen {
+    animation: none;
+    opacity: 0;
+  }
+
+  .marquee-card {
+    transition-duration: 1ms;
+  }
+
+  .marquee-card:hover {
+    transform: none;
+  }
+}
